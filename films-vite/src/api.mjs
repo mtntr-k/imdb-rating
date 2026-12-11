@@ -1,11 +1,16 @@
-const API_URL = "./public/films.json";
+const API_URLS = ["./films.json", "./public/films.json"];
 
-export async function fetchFilms(url = API_URL) {
-    const response = await fetch(url);
-    if (!response.ok) {
-        throw new Error(`status ${response.status}`);
+export async function fetchFilms(urls = API_URLS) {
+    for (const url of urls) {
+        const response = await fetch(url);
+        if (response.ok) {
+            const body = await response.json();
+            return Array.isArray(body.data) ? body.data : [];
+        }
+        if (response.status !== 404) {
+            throw new Error(`status ${response.status}`);
+        }
     }
 
-    const body = await response.json();
-    return Array.isArray(body.data) ? body.data : [];
+    throw new Error("status 404");
 }
