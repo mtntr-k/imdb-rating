@@ -48,6 +48,8 @@ h1 {
 
 .poster {
     position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
 }
 
 .top {
@@ -131,11 +133,12 @@ h1 {
     align-items: center;
     padding: 2.5rem 1rem 2.75rem;
     border-radius: 0.5rem;
-    background: #181b22b3;
+    background: #181b22e6;
     backdrop-filter: blur(6px);
     color: var(--text);
-    font-size: 200;
+    font-size: 0.9rem;
     line-height: 1.45;
+    overflow-y: auto;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s ease;
