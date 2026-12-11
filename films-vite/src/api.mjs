@@ -1,4 +1,4 @@
-const API_URLS = ["./films.json", "./public/films.json"];
+const API_URLS = ["./public/films.json", "./films.json"];
 
 export async function fetchFilms(urls = API_URLS) {
     for (const url of urls) {
